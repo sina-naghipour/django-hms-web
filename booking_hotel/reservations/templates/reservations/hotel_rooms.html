@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتاق‌های هتل</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2d3436;
+            --secondary: #6c5ce7;
+            --accent: #00b894;
+            --light: #f8f9fa;
+            --dark: #2d3436;
+            --gray: #636e72;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --gradient: linear-gradient(135deg, #6c5ce7 0%, #00b894 100%);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            margin-bottom: 3rem;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--secondary);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .back-btn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateX(-5px);
+            border-color: var(--secondary);
+        }
+        
+        .hotel-hero {
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.9), rgba(0, 184, 148, 0.9));
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 3rem;
+        }
+        
+        .hotel-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="white" opacity="0.05"/></svg>');
+            background-size: cover;
+        }
+        
+        .hotel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .hotel-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .hotel-stars {
+            color: #ffd700;
+            font-size: 1.8rem;
+            letter-spacing: 5px;
+        }
+        
+        .hotel-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .info-item i {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        /* Filter Section */
+        .filter-section {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 3rem;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+        }
+        
+        .filter-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .filter-title i {
+            color: var(--secondary);
+        }
+        
+        .filter-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            align-items: flex-end;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .filter-label {
+            margin-bottom: 0.8rem;
+            color: var(--gray);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .filter-select {
+            padding: 1rem 1.2rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: white;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23636e72' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.1);
+        }
+        
+        .filter-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .filter-btn {
+            padding: 1rem 2rem;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 4px 15px rgba(108, 92, 231, 0.3);
+        }
+        
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(108, 92, 231, 0.4);
+        }
+        
+        .clear-btn {
+            padding: 1rem 2rem;
+            background: transparent;
+            color: var(--gray);
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+        
+        .clear-btn:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        
+        /* Rooms Grid */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .room-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            border: 1px solid rgba(108, 92, 231, 0.1);
+        }
+        
+        .room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .room-status {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .status-available {
+            background: linear-gradient(to right, #00b894, #00cec9);
+            color: white;
+        }
+        
+        .status-reserved {
+            background: linear-gradient(to right, #e17055, #fdcb6e);
+            color: white;
+        }
+        
+        .status-maintenance {
+            background: linear-gradient(to right, #636e72, #b2bec3);
+            color: white;
+        }
+        
+        .room-image {
+            height: 200px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .room-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.3));
+        }
+        
+        .room-image i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3.5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .room-content {
+            padding: 2rem;
+        }
+        
+        .room-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .room-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        .room-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .room-details {
+            margin: 1.5rem 0;
+        }
+        
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .detail-label {
+            color: var(--gray);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .detail-value {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .view-btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(to right, var(--secondary), #8a7bf5);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-top: 1rem;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .view-btn:hover {
+            background: linear-gradient(to right, #5a4de7, var(--secondary));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 92, 231, 0.3);
+        }
+        
+        /* Empty State */
+        .empty-rooms {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            grid-column: 1 / -1;
+        }
+        
+        .empty-rooms i {
+            font-size: 4rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+        
+        .empty-rooms h3 {
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .empty-rooms p {
+            color: var(--gray);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        
+        /* Stats */
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hotel-hero {
+                padding: 2rem;
+            }
+            
+            .hotel-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .filter-form {
+                grid-template-columns: 1fr;
+            }
+            
+            .filter-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .stats-bar {
+                justify-content: center;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <a href="{% url 'hotel_list' %}" class="back-btn">
+                <i class="fas fa-arrow-right"></i>
+                بازگشت به لیست هتل‌ها
+            </a>
+        </div>
+        
+        <!-- Hotel Hero Section -->
+        <div class="hotel-hero">
+            <div class="hotel-header">
+                <div>
+                    <h1 class="hotel-title">{{ hotel.name }}</h1>
+                    <div class="hotel-stars">
+                        {% for i in "12345" %}
+                            {% if forloop.counter <= hotel.stars %}
+                                ★
+                            {% else %}
+                                ☆
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hotel-info">
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>شهر: {{ hotel.city }}</span>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-road"></i>
+                    <span>آدرس: {{ hotel.address|truncatechars:40 }}</span>
+                </div>
+                
+                <div class="info-item">
+                    <i class="fas fa-building"></i>
+                    <span>رده: {{ hotel.stars }} ستاره</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value">{{ rooms.count }}</div>
+                <div class="stat-label">تعداد اتاق‌ها</div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-value">{{ rooms|length }}</div>
+                <div class="stat-label">نتایج جستجو</div>
+            </div>
+            
+            <div class="stat-item">
+                <div class="stat-value">
+                    {{ rooms|length|default:0|add:"0"|slice:":3" }}
+                </div>
+                <div class="stat-label">اتاق قابل رزرو</div>
+            </div>
+        </div>
+        
+        <!-- Filter Section -->
+        <div class="filter-section">
+            <h2 class="filter-title">
+                <i class="fas fa-filter"></i>
+                فیلتر اتاق‌ها
+            </h2>
+            
+            <form method="get" class="filter-form">
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-bed"></i> وضعیت اتاق
+                    </label>
+                    <select name="status" class="filter-select">
+                        <option value="">همه وضعیت‌ها</option>
+                        {% for status_code, status_name in room_status_choices %}
+                            <option value="{{ status_code }}" {% if request.GET.status == status_code %}selected{% endif %}>
+                                {{ status_name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label class="filter-label">
+                        <i class="fas fa-users"></i> ظرفیت
+                    </label>
+                    <select name="capacity" class="filter-select">
+                        <option value="">همه ظرفیت‌ها</option>
+                        <option value="1" {% if request.GET.capacity == "1" %}selected{% endif %}>۱ نفر</option>
+                        <option value="2" {% if request.GET.capacity == "2" %}selected{% endif %}>۲ نفر</option>
+                        <option value="3" {% if request.GET.capacity == "3" %}selected{% endif %}>۳ نفر</option>
+                        <option value="4" {% if request.GET.capacity == "4" %}selected{% endif %}>۴ نفر یا بیشتر</option>
+                    </select>
+                </div>
+                
+                <div class="filter-actions">
+                    <button type="submit" class="filter-btn">
+                        <i class="fas fa-search"></i>
+                        اعمال فیلتر
+                    </button>
+                    
+                    {% if request.GET.status or request.GET.capacity %}
+                    <a href="{% url 'hotel_rooms' hotel.id %}" class="clear-btn">
+                        <i class="fas fa-times"></i>
+                        حذف فیلترها
+                    </a>
+                    {% endif %}
+                </div>
+            </form>
+        </div>
+        
+        <!-- Rooms Grid -->
+        <div class="rooms-grid">
+            {% for room in rooms %}
+            <div class="room-card">
+                <div class="room-status 
+                    {% if room.status == 'available' %}status-available
+                    {% elif room.status == 'reserved' %}status-reserved
+                    {% else %}status-maintenance{% endif %}">
+                    {% if room.status == 'available' %}قابل رزرو
+                    {% elif room.status == 'reserved' %}رزرو شده
+                    {% else %}در تعمیر{% endif %}
+                </div>
+                
+                <div class="room-image">
+                    <i class="fas fa-bed"></i>
+                </div>
+                
+                <div class="room-content">
+                    <div class="room-header">
+                        <h3 class="room-number">اتاق {{ room.room_number }}</h3>
+                        <div class="room-price">{{ room.price_per_night|floatformat:0 }}</div>
+                    </div>
+                    
+                    <div class="room-details">
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-users"></i>
+                                ظرفیت
+                            </div>
+                            <div class="detail-value">
+                                {% if room.capacity == 1 %}
+                                    ۱ نفر
+                                {% elif room.capacity == 2 %}
+                                    ۲ نفر
+                                {% elif room.capacity == 3 %}
+                                    ۳ نفر
+                                {% else %}
+                                    {{ room.capacity }} نفر
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-wifi"></i>
+                                امکانات
+                            </div>
+                            <div class="detail-value">ویفای + تلویزیون</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">
+                                <i class="fas fa-ruler-combined"></i>
+                                متراژ
+                            </div>
+                            <div class="detail-value">
+                                {% if room.capacity <= 2 %}
+                                    ۳۵ متر
+                                {% elif room.capacity == 3 %}
+                                    ۴۵ متر
+                                {% else %}
+                                    ۵۵ متر
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <a href="{% url 'room_detail' room.id %}" class="view-btn">
+                        <i class="fas fa-eye"></i>
+                        مشاهده جزئیات و رزرو
+                    </a>
+                </div>
+            </div>
+            {% empty %}
+            <div class="empty-rooms">
+                <i class="fas fa-door-closed"></i>
+                <h3>اتاقی یافت نشد</h3>
+                <p>متاسفانه هیچ اتاقی مطابق با فیلترهای انتخابی شما یافت نشد. لطفاً فیلترهای خود را تغییر دهید.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</body>
+</html>

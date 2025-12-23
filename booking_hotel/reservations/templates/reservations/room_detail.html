@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جزئیات اتاق</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2d3436;
+            --secondary: #6c5ce7;
+            --accent: #00b894;
+            --light: #f8f9fa;
+            --dark: #2d3436;
+            --gray: #636e72;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --gradient: linear-gradient(135deg, #6c5ce7 0%, #00b894 100%);
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header */
+        .header {
+            margin-bottom: 3rem;
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1rem 2rem;
+            background: white;
+            color: var(--secondary);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .back-btn:hover {
+            background: var(--secondary);
+            color: white;
+            transform: translateX(-5px);
+            border-color: var(--secondary);
+        }
+        
+        .page-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        /* Room Main Info */
+        .room-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .room-gallery {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            height: 400px;
+            position: relative;
+        }
+        
+        .room-gallery::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(108, 92, 231, 0.2), rgba(0, 184, 148, 0.2));
+        }
+        
+        .room-gallery i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            color: white;
+            opacity: 0.8;
+        }
+        
+        .room-info-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+        
+        .room-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1rem;
+        }
+        
+        .room-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+        
+        .room-price span {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 2rem;
+        }
+        
+        .status-available {
+            background: linear-gradient(to right, #00b894, #00cec9);
+            color: white;
+        }
+        
+        .status-reserved {
+            background: linear-gradient(to right, #e17055, #fdcb6e);
+            color: white;
+        }
+        
+        .status-maintenance {
+            background: linear-gradient(to right, #636e72, #b2bec3);
+            color: white;
+        }
+        
+        /* Room Details */
+        .room-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .detail-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 2px solid transparent;
+        }
+        
+        .detail-card:hover {
+            border-color: var(--secondary);
+            transform: translateY(-5px);
+        }
+        
+        .detail-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(108, 92, 231, 0.1), rgba(0, 184, 148, 0.1));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .detail-icon i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+        
+        .detail-title {
+            font-size: 1rem;
+            color: var(--gray);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .detail-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+        
+        /* Hotel Info */
+        .hotel-info {
+            background: linear-gradient(135deg, var(--secondary), #8a7bf5);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hotel-info::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.1;
+        }
+        
+        .hotel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+        
+        .hotel-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .hotel-stars {
+            color: #ffd700;
+            font-size: 1.5rem;
+            letter-spacing: 5px;
+        }
+        
+        .hotel-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            position: relative;
+        }
+        
+        .hotel-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .hotel-detail i {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        /* Similar Rooms */
+        .similar-rooms {
+            margin-top: 4rem;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .similar-room-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+        
+        .similar-room-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .similar-room-image {
+            height: 180px;
+            background: linear-gradient(45deg, var(--secondary), var(--accent));
+            position: relative;
+        }
+        
+        .similar-room-content {
+            padding: 1.5rem;
+        }
+        
+        .similar-room-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .similar-room-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 1rem 0;
+        }
+        
+        .view-details-btn {
+            display: block;
+            width: 100%;
+            padding: 0.8rem;
+            background: transparent;
+            color: var(--secondary);
+            text-decoration: none;
+            text-align: center;
+            border: 2px solid var(--secondary);
+            border-radius: 10px;
+            font-weight: 600;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        
+        .view-details-btn:hover {
+            background: var(--secondary);
+            color: white;
+        }
+        
+        /* Empty State */
+        .empty-similar {
+            text-align: center;
+            padding: 3rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            grid-column: 1 / -1;
+        }
+        
+        .empty-similar i {
+            font-size: 3rem;
+            color: var(--gray);
+            margin-bottom: 1rem;
+            opacity: 0.5;
+        }
+        
+        @media (max-width: 768px) {
+            .room-main {
+                grid-template-columns: 1fr;
+            }
+            
+            .room-gallery {
+                height: 300px;
+            }
+            
+            .page-title {
+                font-size: 2.2rem;
+            }
+            
+            .room-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .rooms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <a href="{% url 'hotel_rooms' room.hotel.id %}" class="back-btn">
+                <i class="fas fa-arrow-right"></i>
+                بازگشت به لیست اتاق‌ها
+            </a>
+            <h1 class="page-title">جزئیات اتاق</h1>
+        </div>
+        
+        <!-- Main Room Info -->
+        <div class="room-main">
+            <div class="room-gallery">
+                <i class="fas fa-bed"></i>
+            </div>
+            
+            <div class="room-info-card">
+                <h2 class="room-number">اتاق شماره {{ room.room_number }}</h2>
+                
+                <div class="room-price">
+                    {{ room.price_per_night|floatformat:0 }}
+                    <span>ریال / شب</span>
+                </div>
+                
+                <div class="status-badge 
+                    {% if room.status == 'available' %}status-available
+                    {% elif room.status == 'reserved' %}status-reserved
+                    {% else %}status-maintenance{% endif %}">
+                    {% if room.status == 'available' %}قابل رزرو
+                    {% elif room.status == 'reserved' %}رزرو شده
+                    {% else %}در تعمیر و نگهداری{% endif %}
+                </div>
+                
+                <div style="margin-top: 2rem;">
+                    <p style="color: var(--gray); line-height: 1.8;">
+                        اتاقی لوکس و مجهز با امکانات کامل برای یک اقامت به یاد ماندنی
+                    </p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Room Details -->
+        <div class="room-details">
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="detail-title">ظرفیت اتاق</div>
+                <div class="detail-value">
+                    {% if room.capacity == 1 %}
+                        ۱ نفر
+                    {% elif room.capacity == 2 %}
+                        ۲ نفر
+                    {% elif room.capacity == 3 %}
+                        ۳ نفر
+                    {% else %}
+                        {{ room.capacity }} نفر
+                    {% endif %}
+                </div>
+            </div>
+            
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-door-closed"></i>
+                </div>
+                <div class="detail-title">شماره اتاق</div>
+                <div class="detail-value">{{ room.room_number }}</div>
+            </div>
+            
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-wifi"></i>
+                </div>
+                <div class="detail-title">امکانات</div>
+                <div class="detail-value">ویفای رایگان</div>
+            </div>
+            
+            <div class="detail-card">
+                <div class="detail-icon">
+                    <i class="fas fa-tv"></i>
+                </div>
+                <div class="detail-title">سرگرمی</div>
+                <div class="detail-value">تلویزیون LED</div>
+            </div>
+        </div>
+        
+        <!-- Hotel Info -->
+        <div class="hotel-info">
+            <div class="hotel-header">
+                <h2 class="hotel-name">{{ room.hotel.name }}</h2>
+                <div class="hotel-stars">
+                    {% for i in "12345" %}
+                        {% if forloop.counter <= room.hotel.stars %}
+                            ★
+                        {% else %}
+                            ☆
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="hotel-details">
+                <div class="hotel-detail">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>شهر: {{ room.hotel.city }}</span>
+                </div>
+                
+                <div class="hotel-detail">
+                    <i class="fas fa-road"></i>
+                    <span>آدرس: {{ room.hotel.address|truncatechars:40 }}</span>
+                </div>
+                
+                <div class="hotel-detail">
+                    <i class="fas fa-star"></i>
+                    <span>رده: {{ room.hotel.stars }} ستاره</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Similar Rooms -->
+        {% if similar_rooms %}
+        <div class="similar-rooms">
+            <h2 class="section-title">اتاق‌های مشابه</h2>
+            
+            <div class="rooms-grid">
+                {% for similar_room in similar_rooms %}
+                <div class="similar-room-card">
+                    <div class="similar-room-image"></div>
+                    
+                    <div class="similar-room-content">
+                        <h3 class="similar-room-title">اتاق {{ similar_room.room_number }}</h3>
+                        
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <div style="color: var(--gray); font-size: 0.9rem;">
+                                    ظرفیت: {{ similar_room.capacity }} نفر
+                                </div>
+                                <div style="color: var(--gray); font-size: 0.9rem; margin-top: 0.3rem;">
+                                    {% if similar_room.status == 'available' %}
+                                        <span style="color: #00b894;">●</span> قابل رزرو
+                                    {% elif similar_room.status == 'reserved' %}
+                                        <span style="color: #e17055;">●</span> رزرو شده
+                                    {% else %}
+                                        <span style="color: #636e72;">●</span> در تعمیر
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <div class="similar-room-price">
+                                {{ similar_room.price_per_night|floatformat:0 }}
+                            </div>
+                        </div>
+                        
+                        <a href="{% url 'room_detail' similar_room.id %}" class="view-details-btn">
+                            مشاهده جزئیات
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
